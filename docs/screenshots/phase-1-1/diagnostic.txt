@@ -1,0 +1,4 @@
+Diagnóstico de vistas WPF y muestreo breve en reposo.
+Inicio hasta ContentRendered: 1947 ms.
+Animaciones=True: CPU media 5.82 % en 5.0 s; memoria de trabajo 189.1 MiB; privada 123.5 MiB.
+Animaciones=False: CPU media 1.61 % en 5.0 s; memoria de trabajo 183.7 MiB; privada 117.9 MiB.

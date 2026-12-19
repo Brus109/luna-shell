@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#282438"/>
+  <SolidColorBrush x:Key="PanelBrush" Color="#332E46"/>
+  <SolidColorBrush x:Key="TextBrush" Color="#F0ECF7"/>
+  <SolidColorBrush x:Key="MutedBrush" Color="#B9B1CC"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#B8A2F0"/>
+  <SolidColorBrush x:Key="SecondaryBrush" Color="#C4C9DB"/>
+  <SolidColorBrush x:Key="BorderBrush" Color="#514865"/>
+  <SolidColorBrush x:Key="HoverBrush" Color="#443B5B"/>
+  <SolidColorBrush x:Key="PressedBrush" Color="#584B72"/>
+  <CornerRadius x:Key="SurfaceRadius">22</CornerRadius>
+  <CornerRadius x:Key="ControlRadius">12</CornerRadius>
+  <Duration x:Key="MotionDuration">0:0:0.18</Duration>
+</ResourceDictionary>

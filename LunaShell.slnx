@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LunaShell.App/LunaShell.App.csproj" />
+    <Project Path="src/LunaShell.Core/LunaShell.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LunaShell.Core.Tests/LunaShell.Core.Tests.csproj" />
+  </Folder>
+</Solution>

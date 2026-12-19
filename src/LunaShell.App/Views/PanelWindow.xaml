@@ -1,0 +1,102 @@
+<Window x:Class="LunaShell.App.Views.PanelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Luna Shell" Width="340" Height="480" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False"
+        ResizeMode="NoResize" Topmost="True">
+  <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush}"
+          BorderThickness="1" CornerRadius="{DynamicResource SurfaceRadius}" Padding="20">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,12">
+        <Button DockPanel.Dock="Right" Width="36" Height="34" Style="{StaticResource BarButton}"
+                Click="CloseClick" ToolTip="Cerrar panel">
+          <TextBlock Text="&#xE8BB;" FontFamily="Segoe Fluent Icons" FontSize="16"/>
+        </Button>
+        <TextBlock x:Name="Heading" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextBrush}"/>
+      </DockPanel>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <Grid>
+          <StackPanel x:Name="HomePanel" Visibility="Collapsed">
+            <TextBlock Text="Luna Shell" FontSize="28" Foreground="{DynamicResource AccentBrush}"/>
+            <TextBlock x:Name="HomeDate" Margin="0,8,0,18" TextWrapping="Wrap" Foreground="{DynamicResource TextBrush}"/>
+            <Button Content="Acceso rápido" Style="{StaticResource PanelButton}" Click="AppsClick"/>
+            <Button Content="Configuración" Style="{StaticResource PanelButton}" Click="SettingsClick"/>
+          </StackPanel>
+          <StackPanel x:Name="CalendarPanel" Visibility="Collapsed">
+            <DockPanel Margin="0,0,0,12">
+              <Button DockPanel.Dock="Left" Content="‹" FontSize="22" Width="36"
+                      Style="{StaticResource BarButton}" Command="{Binding Previous}" ToolTip="Mes anterior"/>
+              <Button DockPanel.Dock="Right" Content="›" FontSize="22" Width="36"
+                      Style="{StaticResource BarButton}" Command="{Binding Next}" ToolTip="Mes siguiente"/>
+              <TextBlock Text="{Binding Heading}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </DockPanel>
+            <ItemsControl ItemsSource="{Binding Weekdays}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="7"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <TextBlock Text="{Binding}" Foreground="{DynamicResource MutedBrush}" FontSize="11"
+                           HorizontalAlignment="Center" Margin="0,3"/>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding Days}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="7"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <Border Margin="2" Height="32" CornerRadius="10">
+                  <Border.Style><Style TargetType="Border">
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsToday}" Value="True"><Setter Property="Background" Value="{DynamicResource HoverBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/><Setter Property="BorderThickness" Value="1"/></DataTrigger>
+                    </Style.Triggers>
+                  </Style></Border.Style>
+                  <TextBlock Text="{Binding Label}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}">
+                    <TextBlock.Style><Style TargetType="TextBlock">
+                      <Style.Triggers><DataTrigger Binding="{Binding InMonth}" Value="False"><Setter Property="Opacity" Value="0.4"/></DataTrigger></Style.Triggers>
+                    </Style></TextBlock.Style>
+                  </TextBlock>
+                </Border>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+          <ItemsControl x:Name="AppsPanel" Visibility="Collapsed" ItemsSource="{Binding Applications}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button Style="{StaticResource PanelButton}" Content="{Binding Hint}" IsEnabled="{Binding Available}"
+                        Tag="{Binding}" Click="LaunchClick" HorizontalContentAlignment="Left"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel x:Name="SettingsPanel" Visibility="Collapsed">
+            <StackPanel.Resources>
+              <Style TargetType="ComboBox" BasedOn="{StaticResource ThemeComboBox}"/>
+              <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                <Setter Property="Margin" Value="0,8,0,3"/>
+              </Style>
+              <Style TargetType="Slider">
+                <Setter Property="Margin" Value="0,0,0,4"/>
+                <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+              </Style>
+            </StackPanel.Resources>
+            <TextBlock Text="Tema"/>
+            <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}"/>
+            <TextBlock Text="Lateral"/>
+            <ComboBox ItemsSource="{Binding Sides}" SelectedItem="{Binding Side}"/>
+            <TextBlock Text="{Binding EdgeGap, StringFormat=Separación · {0:F0}}"/>
+            <Slider Minimum="0" Maximum="100" Value="{Binding EdgeGap}"/>
+            <TextBlock Text="{Binding BarWidth, StringFormat=Ancho · {0:F0}}"/>
+            <Slider Minimum="52" Maximum="100" Value="{Binding BarWidth}"/>
+            <TextBlock Text="{Binding IconSize, StringFormat=Tamaño de iconos · {0:F0}}"/>
+            <Slider Minimum="16" Maximum="36" Value="{Binding IconSize}"/>
+            <TextBlock Text="{Binding Opacity, StringFormat=Opacidad · {0:P0}}"/>
+            <Slider Minimum="0.5" Maximum="1" Value="{Binding Opacity}"/>
+            <CheckBox Content="Animaciones" IsChecked="{Binding Animations}" Margin="0,8" Foreground="{DynamicResource TextBrush}"/>
+            <CheckBox Content="Reloj de 24 horas" IsChecked="{Binding Use24Hour}" Margin="0,4" Foreground="{DynamicResource TextBrush}"/>
+            <Button Content="Aplicar y guardar" Command="{Binding ApplyCommand}" Style="{StaticResource PanelButton}" Margin="0,12,0,2"/>
+            <Button Content="Restaurar valores" Command="{Binding ResetCommand}" Style="{StaticResource PanelButton}"/>
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>
